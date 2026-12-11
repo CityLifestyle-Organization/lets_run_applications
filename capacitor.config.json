@@ -1,0 +1,6 @@
+{
+  "appId": "com.citylifestyle.letsrun",
+  "appName": "Lets Run Scanner",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
