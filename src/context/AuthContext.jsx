@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useCallback } from "react";
 import { loginApi } from "../services/authService";
+import { API_HOST } from "../api/axios";
 
 const AuthContext = createContext(null);
 
@@ -51,11 +52,13 @@ export const AuthProvider = ({ children }) => {
         } else {
           msg = `Login failed (error ${err.response.status}).`;
         }
+      } else if (err.code === "ECONNABORTED") {
+        msg = `Server is taking too long to respond (${API_HOST}). Please try again.`;
       } else if (err.request) {
-        // Request was sent but no response ever came back - real network/
-        // connectivity/CORS failure, not a credentials problem.
-        msg =
-          "Could not reach the server. Check your internet connection and try again.";
+        // No response at all - network, DNS, SSL or CORS failure.
+        msg = navigator.onLine === false
+          ? "No internet connection. Please turn on Wi-Fi or mobile data and try again."
+          : `Could not reach the server (${API_HOST}). Please try again in a moment.`;
       } else {
         msg = err.message || "Login failed. Please check your credentials.";
       }

@@ -2,5 +2,14 @@
   "appId": "com.citylifestyle.letsrun",
   "appName": "Lets Run Scanner",
   "webDir": "dist",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": false,
+  "backgroundColor": "#0a0a0a",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }
